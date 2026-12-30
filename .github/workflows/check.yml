@@ -1,0 +1,83 @@
+# GitHub runs this after every push: does the tool start and calculate on Windows, macOS and Linux?
+# The result is on the Actions page.
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:                  # a button on the Actions page
+  schedule:
+    - cron: "17 5 3 * *"              # once a month: do new versions of the packages still work?
+
+permissions:
+  contents: read
+
+concurrency:                          # a newer push replaces a run that is still going
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  newest:
+    name: ${{ matrix.os }}, newest packages
+    runs-on: ${{ matrix.os }}-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu, windows, macos]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+      - run: python -m pip install -r requirements.txt
+      - name: input/ holds the supplied design, not somebody's own
+        run: git diff --no-index --exit-code input interface/supplied_inputs
+      - name: The supplied design gives 54.77 °C
+        run: |
+          python run.py > out.txt
+          grep -Eq "T_base \(fins\) += +54\.77 " out.txt || { cat out.txt; exit 1; }
+      - name: The other modes run
+        run: |
+          python run.py --mode sweep
+          python run.py --mode optimize
+          python run.py --mode sensitivity
+
+      - name: Start file for Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $p = Start-Process cmd -ArgumentList '/c', 'Start_GUI_Windows.bat' -RedirectStandardOutput out.txt -PassThru
+          Start-Sleep -Seconds 30
+          Get-Content out.txt
+          if (-not (Select-String -Quiet 'Heat Sink Studio is running' out.txt)) { exit 1 }
+          taskkill /T /F /PID $p.Id
+
+      - name: Start file for macOS and Linux
+        if: runner.os != 'Windows'
+        run: |
+          bash Start_GUI_macOS_Linux.command > out.txt 2>&1 &
+          sleep 30
+          cat out.txt
+          grep -q "Heat Sink Studio is running" out.txt
+
+  oldest:
+    name: oldest packages that requirements.txt allows
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.10"
+      - run: >-
+          python -m pip install "numpy==1.24.*" "scipy==1.10.*" "matplotlib==3.6.*"
+          "pyyaml==6.0.*" "openpyxl==3.1.*"
+      - run: |
+          python run.py > out.txt
+          grep -Eq "T_base \(fins\) += +54\.77 " out.txt || { cat out.txt; exit 1; }
