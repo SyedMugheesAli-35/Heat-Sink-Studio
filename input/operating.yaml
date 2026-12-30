@@ -1,0 +1,15 @@
+# Heat load and surroundings.
+
+fluid: air                          # air | helium | argon | nitrogen
+
+heat_flux:
+  value: 1000.0                     # W/m^2: heat load divided by the footprint W x L
+
+ambient:
+  T_inf:
+    value: 298.15                   # K, gas temperature
+  T_surr:
+    value: 298.15                   # K, walls and objects that the fins face; use the
+                                    # value of T_inf unless they are warmer or colder
+  pressure:
+    value: 101325.0                 # Pa, valid from 0.1 to 20 bar (1 bar = 100000 Pa)

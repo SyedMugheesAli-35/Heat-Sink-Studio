@@ -1,0 +1,20 @@
+# Helium: properties at 1 atm against temperature.
+#
+#   T [K], k [W/m/K], mu [Pa*s], rho [kg/m^3], cp [J/kg/K]
+#
+# The solver derives nu, alpha and Pr from them and scales to other pressures as an ideal
+# gas. Valid from 0.1 to 20 bar; the ideal-gas law is then at most 1.2 % off (250 K, 20 bar).
+#
+# Sources:
+#   k, mu  Hurly & Moldover (2000), J. Res. NIST 105, 667-688, Table A1; 425 K interpolated.
+#   cp     5/2 R.   rho  p_ref / (R T) with R = 2077.1 J/kg/K.
+
+fluid: helium
+reference_pressure_Pa: 101325.0
+
+table:
+  T:   [250,        275,        300,        325,        350,        375,        400,        425,        450]
+  k:   [0.13770,    0.14690,    0.15586,    0.16462,    0.17321,    0.18162,    0.18989,    0.19796,    0.20603]
+  mu:  [1.7596e-05, 1.8772e-05, 1.9919e-05, 2.1040e-05, 2.2138e-05, 2.3215e-05, 2.4272e-05, 2.5305e-05, 2.6338e-05]
+  rho: [0.1951,     0.1774,     0.1626,     0.1501,     0.1394,     0.1301,     0.1220,     0.1148,     0.1084]
+  cp:  [5193,       5193,       5193,       5193,       5193,       5193,       5193,       5193,       5193]

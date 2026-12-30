@@ -1,0 +1,22 @@
+# Nitrogen: properties at 1 atm against temperature.
+#
+#   T [K], k [W/m/K], mu [Pa*s], rho [kg/m^3], cp [J/kg/K]
+#
+# The solver derives nu, alpha and Pr from them and scales to other pressures as an ideal
+# gas. Valid from 0.1 to 20 bar; the ideal-gas law is then at most 1.5 % off (250 K, 20 bar).
+# From 300 K upwards it is at most 0.8 % off.
+#
+# Sources:
+#   k, mu  Lemmon & Jacobsen (2004), Int. J. Thermophys. 25, 21-69.
+#   cp     Span et al. (2000), J. Phys. Chem. Ref. Data 29, 1361-1433.
+#   rho    p_ref / (R T) with R = 296.8 J/kg/K.
+
+fluid: nitrogen
+reference_pressure_Pa: 101325.0
+
+table:
+  T:   [250,        275,        300,        325,        350,        375,        400,        425,        450]
+  k:   [0.02225,    0.02414,    0.02597,    0.02775,    0.02948,    0.03116,    0.03281,    0.03441,    0.03599]
+  mu:  [1.5500e-05, 1.6717e-05, 1.7890e-05, 1.9022e-05, 2.0117e-05, 2.1179e-05, 2.2209e-05, 2.3210e-05, 2.4185e-05]
+  rho: [1.3656,     1.2414,     1.1380,     1.0504,     0.9754,     0.9104,     0.8535,     0.8033,     0.7586]
+  cp:  [1042,       1041,       1041,       1042,       1042,       1043,       1045,       1047,       1050]
