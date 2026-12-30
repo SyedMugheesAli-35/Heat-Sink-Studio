@@ -1,0 +1,7 @@
+# Suggests an update when a new version of the actions in workflows/ comes out.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
