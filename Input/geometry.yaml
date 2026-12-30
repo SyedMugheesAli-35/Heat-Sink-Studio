@@ -1,0 +1,64 @@
+# The heat sink. All lengths in metres.
+#
+#   L  fin length, vertical (along the gas flow)
+#   W  base width
+#   b  fin height, from the base surface to the tip (without the base plate)
+#   t  fin thickness
+#   S  channel spacing: clear gap between two fins
+#
+# The number of fins follows from these: N = floor((W + S)/(S + t)).
+
+material: aluminium                 # fins; key in solid_materials.yaml
+
+orientation:
+  vertical: true                    # must stay true: the correlations need vertical fins
+
+footprint:
+  L:
+    value: 0.100                    # m
+  W:
+    value: 0.100                    # m
+
+# value: the design itself. range [min, max]: used by the modes sweep and optimize.
+# fixed: true keeps a variable at its value in these two modes.
+design_variables:
+  b:
+    value: 0.030
+    range: [0.010, 0.060]
+    fixed: false
+  t:
+    value: 0.0015
+    range: [0.0008, 0.004]
+    fixed: false
+  S:
+    value: 0.005
+    range: [0.002, 0.020]
+    fixed: false
+
+manufacturing_limits:               # used by the mode optimize only
+  t_min:    0.0008                  # m, thinnest fin (extrusion or machining)
+  S_min:    0.0015                  # m, narrowest channel (cleaning, debris)
+  b_max:    0.060                   # m, tallest fin (space available)
+  AR_max:   40.0                    # largest b/t (mechanical strength)
+
+# Layers between the component and the fins. The heat passes through them in this order:
+#   T_junction -> R_jc -> T_case -> TIM -> T_hs_base_bottom -> base plate -> T_base -> fins
+# A layer that is switched off has no resistance. While the base plate is on, its rim
+# (four edges, 2 (L + W) t_base) also radiates. Switch it off if the rim is covered.
+thermal_stack:
+
+  base_plate:
+    enabled: true
+    thickness:
+      value: 0.005                  # m
+    material: aluminium             # key in solid_materials.yaml; may differ from the fins
+
+  tim:                              # thermal interface material (paste or pad)
+    enabled: false
+    thickness:
+      value: 0.0001                 # m
+    material: tim_silicone          # key in solid_materials.yaml (check its k)
+
+  r_jc:                             # junction to case, from the component datasheet
+    enabled: false
+    value: 0.5                      # K/W
