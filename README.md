@@ -11,26 +11,6 @@ The **[theory guide](docs/theory_guide.pdf)** (PDF, 67 pages) holds the equation
 every input and output, and a worked example. Download it: the links inside it do not work in
 GitHub's own viewer.
 
-## How far you can trust it
-
-- `kim_2003` without radiation, the supplied setting, is within 8 % of 44 measurements on
-  11 bare aluminium heat sinks (Kim, Kim & Do 2013). It was fitted to these measurements, so
-  this is no independent proof.
-- `bar_cohen_isothermal` and `elenbaas` were not fitted to them. With radiation on, they are
-  within about 12 % for El above 8. In narrower channels, they predict a temperature rise up to
-  32 % too high.
-- **Switch radiation on for an anodised, painted or oxidised sink**, and with every correlation
-  other than `kim_2003`. Without it, the temperature rise of an anodised sink comes out about a
-  quarter too high. The interface and the report tell you when the setting does not fit.
-- No measurement has been compared yet for anodised or painted sinks, for other gases or
-  pressures, or for fins that are not 224 mm long.
-- "All checks passed" means that the design is inside the range of the correlations. It says
-  nothing about the accuracy.
-
-Sections 10 and 11 of the theory guide have the details. The test suite and the scripts of the
-comparison are not part of this repository, but the guide lists 22 of the 44 tests. **To check the
-solver yourself, follow [docs/reviewing.md](docs/reviewing.md)**: 15 minutes are enough for a start.
-
 ## Start with a double-click
 
 1. Press the green **Code** button of this page, choose **Download ZIP**, and unpack the whole file.
