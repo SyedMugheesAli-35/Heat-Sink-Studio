@@ -1,4 +1,4 @@
-# Heat Sink Studio, v16.13
+# Heat Sink Studio, v1.0
 
 Predicts the steady temperature of a vertical plate-fin heat sink cooled by natural
 convection and radiation. It calculates one design, one design for every number of fins,
