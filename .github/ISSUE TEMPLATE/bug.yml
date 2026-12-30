@@ -1,0 +1,22 @@
+name: Fault
+description: Something does not work or gives a wrong number.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you do, what happened, and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version and system
+      placeholder: "v16.13, Windows 11, Python 3.13, Edge"
+    validations:
+      required: true
+  - type: textarea
+    id: run
+    attributes:
+      label: The run
+      description: Drag a zip of the run folder in output/ here. It holds the inputs and the versions. metadata.json names the path of your input folder; delete it there if you do not want to show it.

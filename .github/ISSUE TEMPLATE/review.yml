@@ -1,0 +1,43 @@
+name: Review
+description: You have followed docs/reviewing.md. Tell us what you found, also if everything agreed.
+title: "Review: "
+labels: [review]
+body:
+  - type: checkboxes
+    id: level
+    attributes:
+      label: What did you do?
+      options:
+        - label: "A: installed it and compared the supplied design"
+        - label: "B: used it for a heat sink that I know"
+        - label: "C: checked the equations or calculated a design by hand"
+        - label: "D: compared it with a measurement, CFD or other software"
+  - type: input
+    id: version
+    attributes:
+      label: Version and system
+      placeholder: "v16.13, Windows 11, Python 3.13, Edge"
+    validations:
+      required: true
+  - type: textarea
+    id: case
+    attributes:
+      label: The design that you used
+      description: L, W, b, t, S and base thickness in mm, material and emissivity, heat load in W, gas, temperatures, pressure, correlation, radiation on or off. Or attach the folder inputs_echoed/ of the run.
+  - type: textarea
+    id: numbers
+    attributes:
+      label: Your numbers and those of the solver
+      description: Temperature rise of the base above the gas in both, and where yours come from (measurement with its uncertainty, CFD, hand calculation, software).
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong, unclear or missing?
+    validations:
+      required: true
+  - type: input
+    id: who
+    attributes:
+      label: Your background
+      description: Optional. It helps to weigh the review.
+      placeholder: "thermal engineer, 8 years of electronics cooling"
