@@ -1,0 +1,12 @@
+# Python packages of the heat-sink solver, with the oldest version of each that may be used.
+
+numpy>=1.24
+scipy>=1.10
+matplotlib>=3.6
+pyyaml>=6.0
+openpyxl>=3.1
+
+# Optional: a PDF copy of the report. Needs both packages and the system libraries
+# Pango and Cairo. Without them the solver still writes report.md.
+# weasyprint>=60.0
+# markdown>=3.5

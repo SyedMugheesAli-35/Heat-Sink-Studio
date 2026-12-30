@@ -1,0 +1,12 @@
+# GitHub shows this as "Cite this repository". Add the address of the repository once it exists.
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Heat Sink Studio: natural convection of vertical plate-fin heat sinks"
+type: software
+authors:
+  - family-names: Ali
+    given-names: Syed Mughees
+    orcid: "https://orcid.org/0000-0003-3834-7715"
+license: MIT
+version: "16.13"
+date-released: 2026-12-29

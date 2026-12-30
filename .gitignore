@@ -1,0 +1,7 @@
+# the results of your own runs
+/output/*
+!/output/README.md
+__pycache__/
+*.part
+.DS_Store
+Thumbs.db

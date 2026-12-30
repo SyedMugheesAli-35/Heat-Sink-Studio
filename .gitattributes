@@ -1,0 +1,6 @@
+# the start files need the line ends of their system
+* text=auto eol=lf
+*.bat text eol=crlf
+*.pdf binary
+*.png binary
+*.jpg binary
